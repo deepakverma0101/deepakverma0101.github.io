@@ -15,17 +15,10 @@ header{position:absolute;top:0;width:100%;padding:25px var(--pad);z-index:2;bord
 nav{gap:3vw;font-size:14px;font-weight:500}nav a:hover,footer a:hover{color:var(--orange)}
 #menu{display:none}
 .hero{min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:130px var(--pad) 125px;overflow:hidden;background:#04111c}
-.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:50% 54%}
-.hero img{animation:pan 18s ease-in-out infinite alternate}
-@keyframes pan{to{transform:scale(1.075)}}
-.hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#030f1bf5,#041422bd 35%,transparent 77%),linear-gradient(#03111f99,transparent 42%,#03101de6)}
 .tag,.row,summary small,footer{font:600 12px/1.4 'Courier New',monospace;letter-spacing:1.55px;text-transform:uppercase}
 .tag{display:flex;align-items:center;gap:13px}.tag:before{content:'';width:32px;height:3px;background:var(--orange)}
 h1,h2,h3,p{margin:0}h1,h2{font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:900;letter-spacing:-.035em;line-height:.93}
-h1{font-size:clamp(96px,min(12.7vw,19vh),232px);margin:26px 0}h1 span{color:var(--orange)}
-.hero p{font-size:clamp(18px,1.6vw,26px);line-height:1.35;max-width:29em;letter-spacing:-.02em}
 .row{position:absolute;bottom:0;left:var(--pad);right:var(--pad);border-top:1px solid #ffffff55;padding:24px 0}
-.row b{background:var(--orange);color:#111;display:inline-grid;place-items:center;border-radius:50%;width:38px;height:38px;margin-right:12px;font:22px Arial}
 section{padding:8vw var(--pad)}#career{background:#f4f2ec;color:#101d25}
 h2{font-size:clamp(46px,6vw,106px);margin:28px 0}
 p{max-width:60ch;font-size:18px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin:5vw 0 7vw}
@@ -52,24 +45,123 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+'}details[o
 footer{padding:32px var(--pad)}
 @media(max-width:760px){
 header{padding-block:18px}#menu{display:block;font-size:24px}nav{display:none}nav.open{display:grid;position:absolute;top:100%;background:#061522;width:100%;left:0;padding:24px 6vw;gap:20px}
-.hero{padding:110px 6vw 105px;justify-content:flex-end}.hero img{object-position:42% center}.hero:after{background:linear-gradient(#03111faa,transparent 28%,#04111dd9 70%,#04111d)}
 h1{font-size:20vw}.tag,.row,footer{font-size:10px;letter-spacing:1px}.row{padding:16px 0}.row b{width:30px;height:30px}
 section{padding-block:65px}.metrics,#book,#company{grid-template-columns:1fr;gap:25px}.metrics{margin:40px 0}article strong{font-size:36px}
 summary{grid-template-columns:1fr auto;font-size:17px}summary small{grid-column:1/-1;margin-bottom:5px}details p{margin-left:0}
 .volume{width:min(58vw,280px)}.cover{font-size:min(4.6vw,23px)}.stage{padding:10px 0 32px}p{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+header{padding:24px 4vw;border:0}
+.brand{font-size:15px;letter-spacing:.01em;font-weight:500;gap:9px}
+.mark i{width:5px;height:17px}.mark i:last-child{height:12px}
+#menu{display:block;order:2;font-size:0;width:44px;height:44px;position:relative}
+#menu:before,#menu:after{content:'';display:block;width:30px;height:2px;background:white;margin:7px auto;transition:transform .3s}
+#menu[aria-expanded=true]:before{transform:translateY(4.5px) rotate(45deg)}
+#menu[aria-expanded=true]:after{transform:translateY(-4.5px) rotate(-45deg)}
+#links{display:none}
+#links.open{display:grid;position:absolute;top:100%;right:4vw;left:auto;width:min(320px,92vw);padding:26px;background:#051c24;gap:18px}
+.hero{padding:0;justify-content:flex-start;background:#041821;height:100svh;min-height:490px}
+.hero:after{content:none}
+.land,.rig{display:block;position:absolute;pointer-events:none}
+.land{inset:0;width:100%;height:100%}
+.rig{width:min(73vw,121svh);right:5%;bottom:12.8%;filter:drop-shadow(0 8px 6px #00111955)}
+.hero h1{position:absolute;top:max(95px,16%);left:4%;margin:0;font:900 min(8.85vw,13.7svh)/.91 Impact,'Arial Narrow',sans-serif;letter-spacing:-.025em;transform:scaleX(.82);transform-origin:left;color:#f5f3e9}
+.hero .row{left:4%;right:4%;border:0;padding:0;bottom:4%;font:500 13px Arial;letter-spacing:.02em;text-transform:none}
+#motion{font:700 14px Arial;border:1px solid #ffffff77;border-radius:50%;width:40px;height:40px}
+.rail{animation:pass 1s linear infinite}
+.lanes{animation:pass 1.9s linear infinite}
+.spin{animation:turn 1.7s linear infinite}
+.bodywork{animation:ride 1.8s ease-in-out infinite alternate}
+@keyframes pass{to{transform:translateX(-125px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes ride{to{transform:translateY(1.6px)}}
+.lanes{animation-name:roadMove}
+@keyframes roadMove{to{transform:translateX(-400px)}}
+.hero.paused *{animation-play-state:paused}
+@media(max-aspect-ratio:1/1){
+ .rig{width:96%;right:2%;bottom:14%}
+ .land{width:160%;left:-48%}
+ .hero h1{font-size:12.2vw;top:23%}
+ header{padding-inline:5%}
+ .hero h1,.hero .row{left:5%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ header{padding-block:5px}.hero{min-height:340px}.hero h1{top:17%;font-size:12svh}
+ .hero .row{bottom:1%}
+}
 </style></head>
 <body>
 <header><a class="brand" href="#home"><span class="mark"><i></i><i></i><i></i></span>Deepak Verma</a>
 <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
 <nav id="links"><a href="#career">Experience</a><a href="#book">The Book</a><a href="#company">Global Automate ↘</a></nav></header>
 <main>
-<div class="hero" id="home"><img src="book.jpg" alt="">
-<div class="tag">Automotive &amp; industrial manufacturing</div>
-<h1>Deepak<br>Verma<span>.</span></h1>
-<p>Interim quality head and author with 30+ years in manufacturing across India, ASEAN and Europe.</p>
-<div class="row"><a href="#career"><b>↓</b>Explore my work</a><span>Pune, India</span></div></div>
+<div class="hero" id="home">
+<svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1">
+<stop stop-color="#03161e"/><stop offset=".42" stop-color="#17515b"/><stop offset=".67" stop-color="#82a39d"/><stop offset=".79" stop-color="#ffad72"/><stop offset="1" stop-color="#142a31"/>
+</linearGradient>
+<radialGradient id="sunset"><stop stop-color="#ffe4a7" stop-opacity=".95"/><stop offset="1" stop-color="#ff914b" stop-opacity="0"/></radialGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#304347"/><stop offset=".5" stop-color="#101f26"/><stop offset="1" stop-color="#03131b"/></linearGradient>
+<pattern id="posts" width="125" height="40" patternUnits="userSpaceOnUse"><path d="M0 0v40" stroke="#0b2026" stroke-width="12"/></pattern>
+</defs>
+<path fill="url(#dusk)" d="M0 0h1600v900H0z"/>
+<ellipse cx="1300" cy="620" rx="520" ry="230" fill="url(#sunset)"/>
+<circle cx="1300" cy="612" r="47" fill="#fff2c7"/>
+<path fill="#193c46" opacity=".48" d="M0 515l130 29 156-37 211 67 94-13 208 55 142-36 119 45 110 12 170 35 130-51 130-10v200H0z"/>
+<path fill="#173640" d="M0 595l183-33 140 51 150 16 190-33 201 68 200-27 124 46 214-17 198-32v171H0z"/>
+<path fill="#0c222b" d="M0 691l184-52 173 40 220-30 167 54 146-29 130 15 226-2 149 14 205-39v140H0z"/>
+<path fill="url(#road)" d="M0 733h1600v167H0z"/>
+<g class="rail"><rect x="0" y="703" width="1800" height="30" fill="url(#posts)"/><path stroke="#091d25" stroke-width="11" d="M0 702h1800"/><path stroke="#b4bcae" d="M0 696h1800"/></g>
+<path stroke="#84908b" stroke-width="2" d="M0 742h1600"/>
+<path class="lanes" stroke="#d6d9c8" opacity=".55" stroke-width="5" stroke-dasharray="230 170" d="M0 802h2000"/>
+</svg>
+<svg class="rig" viewBox="0 0 1100 350" aria-hidden="true">
+<defs>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fef7dc"/><stop offset=".11" stop-color="#b0c4c4"/><stop offset=".46" stop-color="#758f96"/><stop offset=".49" stop-color="#c4d3cc"/><stop offset="1" stop-color="#385866"/></linearGradient>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#db6839"/><stop offset=".23" stop-color="#ad4222"/><stop offset=".93" stop-color="#632d22"/><stop offset="1" stop-color="#b74a24"/></linearGradient>
+<linearGradient id="glass" x2=".28" y2="1"><stop stop-color="#426471"/><stop offset=".5" stop-color="#142f39"/><stop offset="1" stop-color="#071920"/></linearGradient>
+<linearGradient id="face"><stop stop-color="#546a72"/><stop offset="1" stop-color="#f3dfb6"/></linearGradient>
+<pattern id="ribs" width="20" height="220" patternUnits="userSpaceOnUse"><path d="M2 5v208h12V5" stroke="#341613" stroke-opacity=".47" stroke-width="4" fill="none"/><path d="M16 5v208" stroke="#ffb175" opacity=".45" stroke-width="2"/></pattern>
+<pattern id="grille" width="60" height="7" patternUnits="userSpaceOnUse"><rect width="60" height="7" fill="#07141a"/><path stroke="#718486" stroke-width="2" d="M0 1h60"/></pattern>
+<radialGradient id="tyre"><stop offset=".55" stop-color="#00070c"/><stop offset=".8" stop-color="#20292c"/><stop offset=".94" stop-color="#050d12"/><stop offset="1" stop-color="#04080a"/></radialGradient>
+<g id="wheel">
+<circle r="45" fill="url(#tyre)"/><circle r="29" fill="url(#steel)" stroke="#030e12" stroke-width="3"/><circle r="21" fill="#192d35"/>
+<circle class="spin" r="16" stroke="#adc0bf" stroke-width="8" stroke-dasharray="6.3 6.26" fill="none"/>
+<circle r="10" fill="url(#steel)"/><circle r="5" fill="#2a4148"/>
+</g>
+</defs>
+<ellipse cx="546" cy="322" rx="530" ry="15" fill="#02080b" opacity=".8"/>
+<path fill="#08151b" d="M20 211h751v31h269v57H734v-22H20z"/>
+<rect x="367" y="245" width="218" height="49" rx="5" fill="url(#steel)"/>
+<path d="M384 245v49m181-49v49" stroke="#172931" stroke-width="8"/>
+<g class="bodywork">
+<path fill="url(#paint)" stroke="#391d18" stroke-width="5" d="M23 19H773V231H23z"/>
+<path fill="url(#ribs)" d="M33 25h732v192H33z"/>
+<path stroke="#ffc49a" stroke-width="3" d="M22 18H774M22 221H774"/>
+<path stroke="#361b18" stroke-width="7" d="M33 24v193m728-193v193"/>
+<path fill="url(#steel)" d="M789 222V58l16-42q101 0 151 41l31 12 49 93 11 87-58 13q-14-38-62-38l-30 23H782z"/>
+<path fill="url(#face)" d="M973 73l27 3 64 90 12 125-45 10-8-130z"/>
+<path fill="url(#glass)" stroke="#25373c" stroke-width="5" d="M872 88h91l37 77-128-15zM977 86l21 1 61 79-30-2z"/>
+<path fill="#11252e" d="M791 76h47v82h-47zM870 48h77l22 16h-99z"/>
+<path d="M858 78h110l49 98v45h-65l-38 18h-56z" fill="none" stroke="#273f47" stroke-width="2"/>
+<path d="M870 195h24m79-93h36v33" stroke="#0a202b" stroke-width="6" fill="none"/>
+<rect x="994" y="109" width="20" height="38" rx="5" fill="#122630"/>
+<path fill="url(#grille)" d="M1031 180l34-3 6 68-35 5z"/>
+<path fill="#0b1d25" d="M596 288q5-69 60-69h86q48 0 53 69h-15l-40-24-110 2zM890 295q-2-74 62-74 60 0 62 74z"/>
+<rect x="792" y="244" width="96" height="52" rx="5" fill="url(#steel)"/>
+<path stroke="#253e46" stroke-width="5" d="M807 255h71m-71 15h71m-71 14h71"/>
+<path fill="#c2d0c8" d="M1010 262l67-9v36l-66 9z"/>
+<path stroke="#ffb767" stroke-width="5" stroke-dasharray="13 114" d="M27 233h746"/>
+<path stroke="#ff532b" stroke-width="7" d="M19 235v27"/>
+<path fill="#fff5c6" d="M1025 257l45-7v12l-43 9z"/>
+<path fill="#ffda91" opacity=".16" d="M1071 250l520-45v104l-519-47z"/>
+</g>
+<use href="#wheel" x="106" y="278"/><use href="#wheel" x="202" y="278"/><use href="#wheel" x="298" y="278"/>
+<use href="#wheel" x="648" y="278"/><use href="#wheel" x="745" y="278"/><use href="#wheel" x="953" y="278"/>
+</svg>
+<h1>Manufacturing<br>Leadership</h1>
+<div class="row"><a href="#career">↓ &nbsp; Experience</a><button id="motion" aria-label="Pause animation">Ⅱ</button></div></div>
 <section id="career"><div class="tag">Experience</div>
 <h2>Quality on the factory floor</h2>
 <p>I started in shop-floor quality in Tezpur in 1993. Since then, I’ve set up quality operations in Indonesia and Vietnam, developed suppliers for global manufacturers and led quality teams across multiple plants.</p>
@@ -107,6 +199,17 @@ for(const [dates,company,role,description] of career){
  entry.innerHTML='<summary><small>'+dates+'</small>'+company+'</summary><p><strong>'+role+'</strong><br>'+description+'</p>';
  document.querySelector('#roles').append(entry);
 }
+const motion=document.querySelector('#motion');
+const hero=document.querySelector('.hero');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function setPaused(paused){
+ hero.classList.toggle('paused',paused);
+ motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+ motion.textContent=paused?'▶':'Ⅱ';
+}
+setPaused(reduced.matches);
+reduced.onchange=()=>setPaused(reduced.matches);
+motion.onclick=()=>setPaused(!hero.classList.contains('paused'));
 const menu=document.querySelector('#menu');
 const links=document.querySelector('nav');
 function toggleMenu(open){
@@ -132,3 +235,4 @@ read.onclick=()=>{
  read.innerHTML=excerpt.hidden?'Read an excerpt <span>＋</span>':'Close excerpt <span>−</span>';
 };
 </script></body></html>
+
